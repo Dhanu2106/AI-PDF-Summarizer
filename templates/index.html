@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI PDF Summarizer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="logo">PDF<span>Summarizer</span></div>
+        <p>Smart Document Summarization</p>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <span class="tag">SMART PDF TOOL</span>
+            <h1>Summarize Your PDF Documents</h1>
+            <p>Upload your PDF and get a clear, concise summary in seconds.</p>
+        </section>
+
+        <section class="upload-card">
+            <div class="upload-icon">📄</div>
+            <h2>Upload Your PDF</h2>
+            <p>Select a PDF document to extract and summarize its content.</p>
+
+            <label for="pdfFile" class="file-label">
+                Choose PDF File
+            </label>
+
+            <input type="file" id="pdfFile" accept=".pdf,application/pdf">
+
+            <p id="fileName">No file selected</p>
+
+            <button id="uploadBtn" onclick="uploadPDF()">
+                Generate Summary
+            </button>
+
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Processing your PDF... Please wait.</p>
+            </div>
+
+            <p id="status"></p>
+        </section>
+
+        <section class="result-card">
+            <h2>Extracted Text</h2>
+            <div id="output" class="result-box">
+                Your extracted PDF text will appear here.
+            </div>
+        </section>
+
+        <section class="result-card summary-card">
+            <h2>AI Generated Summary</h2>
+            <div id="summary" class="result-box">
+                Your summary will appear here.
+            </div>
+
+            <button id="downloadBtn" onclick="downloadSummary()" disabled>
+                Download Summary ↓
+            </button>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>AI PDF Summarizer | Developed using Python and Flask</p>
+    </footer>
+
+</body>
+</html>
